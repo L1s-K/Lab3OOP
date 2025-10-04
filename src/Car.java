@@ -1,8 +1,9 @@
 
+import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Random;
 
-public class Car implements Vehicle {
+public class Car implements Vehicle, Serializable {
 
     private String carBrand;
 
@@ -133,7 +134,7 @@ public class Car implements Vehicle {
         return result;
     }
 
-    private class Model {
+    private class Model implements Serializable {
 
         private String name;
 

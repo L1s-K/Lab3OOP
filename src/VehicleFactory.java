@@ -51,7 +51,6 @@ public class VehicleFactory {
         }
 
         outData.flush();
-        outData.close();
     }
 
     public static Vehicle inputVehicle(InputStream in) throws IOException, DuplicateModelNameException {
@@ -109,7 +108,6 @@ public class VehicleFactory {
         }
 
         pWriter.flush();
-        pWriter.close();
     }
 
     public static Vehicle readVehicle (Reader in) throws IOException, DuplicateModelNameException{

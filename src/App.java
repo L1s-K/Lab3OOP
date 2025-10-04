@@ -1,9 +1,6 @@
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.PrintWriter;
+import java.io.*;
+import java.util.Arrays;
 
 public class App {
 
@@ -43,7 +40,27 @@ public class App {
             VehicleFactory.displayModels(vRestored2);
             System.out.println();
             System.out.println("Тест для System I/O");
-            VehicleFactory.writeVehicle(v, new PrintWriter(System.out));// украдено из интернета и не понятно как по другому, потому что VehicleFactory.outputVehicle(v, System.out) выдаёт не пойми что
+            PrintWriter pw = new PrintWriter(System.out);
+            VehicleFactory.writeVehicle(v, pw);// украдено из интернета и не понятно как по другому, потому что VehicleFactory.outputVehicle(v, System.out) выдаёт не пойми что
+            
+
+            System.out.println();
+            System.out.println("Тест для сериализации");
+            System.out.println("До ");
+            VehicleFactory.displayModels(v);
+            ObjectOutputStream oOutputStream = new ObjectOutputStream(new FileOutputStream("testSerialize.ser"));
+            oOutputStream.writeObject(v);
+            oOutputStream.close();
+
+            System.out.println("После");
+            ObjectInputStream oInputStream = new ObjectInputStream(new FileInputStream("testSerialize.ser"));
+            Vehicle vSerialized = (Vehicle) oInputStream.readObject();
+            oInputStream.close();
+            VehicleFactory.displayModels(vSerialized);
+
+            if(v.getBrand().equals(vSerialized.getBrand()) && Arrays.equals(v.getAllModels(), vSerialized.getAllModels()) && Arrays.equals(v.getAllPrices(), vSerialized.getAllPrices())){
+                System.out.println("Названия брендов, моделей и их цены совпадают!");
+            }
 
         } catch (Exception e) {
             System.out.println(e.getMessage());

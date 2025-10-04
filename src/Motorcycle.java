@@ -1,12 +1,13 @@
 
+import java.io.Serializable;
 import java.util.Random;
 
-public class Motorcycle implements Vehicle {
+public class Motorcycle implements Vehicle, Serializable {
 
     private String motorcycleBrand;
     private int size = 0;
     private Model head;
-    private long lastModified;
+    private transient  long lastModified;
 
     {
         lastModified = System.currentTimeMillis();
@@ -159,7 +160,7 @@ public class Motorcycle implements Vehicle {
         return result;
     }
 
-    private class Model {
+    private class Model implements Serializable {
 
         String name = null;
         int price = 0;

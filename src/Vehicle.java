@@ -1,5 +1,8 @@
 
-public interface Vehicle {
+import java.io.Serializable;
+
+
+    public interface Vehicle extends Serializable{
 
     String getBrand();
 

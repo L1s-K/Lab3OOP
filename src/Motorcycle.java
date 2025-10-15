@@ -2,7 +2,7 @@
 import java.io.Serializable;
 import java.util.Random;
 
-public class Motorcycle implements Vehicle, Serializable {
+public class Motorcycle implements Vehicle {
 
     private String motorcycleBrand;
     private int size = 0;
